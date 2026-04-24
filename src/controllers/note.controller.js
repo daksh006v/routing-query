@@ -1,0 +1,21 @@
+const Note = require('../models/note.model');
+
+exports.createNote = async (req, res, next) => { res.status(501).send(); };
+exports.createBulkNotes = async (req, res, next) => { res.status(501).send(); };
+exports.getAllNotes = async (req, res, next) => { res.status(501).send(); };
+exports.getNoteById = async (req, res, next) => { res.status(501).send(); };
+exports.replaceNote = async (req, res, next) => { res.status(501).send(); };
+exports.updateNote = async (req, res, next) => { res.status(501).send(); };
+exports.deleteNote = async (req, res, next) => { res.status(501).send(); };
+exports.deleteBulkNotes = async (req, res, next) => { res.status(501).send(); };
+exports.getNotesByCategory = async (req, res, next) => { res.status(501).send(); };
+exports.getNotesByStatus = async (req, res, next) => { res.status(501).send(); };
+exports.getNoteSummary = async (req, res, next) => { res.status(501).send(); };
+exports.filterNotes = async (req, res, next) => { res.status(501).send(); };
+exports.getPinnedNotes = async (req, res, next) => { res.status(501).send(); };
+exports.filterByCategory = async (req, res, next) => { res.status(501).send(); };
+exports.filterByDateRange = async (req, res, next) => { res.status(501).send(); };
+exports.paginateNotes = async (req, res, next) => { res.status(501).send(); };
+exports.paginateByCategory = async (req, res, next) => { res.status(501).send(); };
+exports.sortNotes = async (req, res, next) => { res.status(501).send(); };
+exports.sortPinnedNotes = async (req, res, next) => { res.status(501).send(); };
