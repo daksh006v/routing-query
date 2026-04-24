@@ -458,5 +458,30 @@ exports.paginateByCategory = async (req, res, next) => {
     next(error);
   }
 };
-exports.sortNotes = async (req, res, next) => { res.status(501).send(); };
+exports.sortNotes = async (req, res, next) => {
+  try {
+    const allowed = ["title", "createdAt", "updatedAt", "category"];
+    const sortBy = req.query.sortBy || "createdAt";
+    const order = req.query.order === "asc" ? 1 : -1;
+
+    if (!allowed.includes(sortBy)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid sortBy. Allowed: title, createdAt, updatedAt, category",
+        data: null
+      });
+    }
+
+    const notes = await Note.find().sort({ [sortBy]: order });
+
+    res.status(200).json({
+      success: true,
+      message: `Notes sorted by ${sortBy} in ${req.query.order === 'asc' ? 'ascending' : 'descending'} order`,
+      count: notes.length,
+      data: notes
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 exports.sortPinnedNotes = async (req, res, next) => { res.status(501).send(); };
