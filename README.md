@@ -9,6 +9,7 @@ A robust, production-ready REST API for managing notes. Built from scratch with 
 This API goes beyond basic CRUD operations by implementing advanced data querying techniques including pagination, sorting, and dynamic filtering using both route and query parameters.
 
 **🚀 Live Deployment:** [https://routing-query.onrender.com/](https://routing-query.onrender.com/)
+**📖 Postman Documentation:** [View API Docs](https://documenter.getpostman.com/view/50840953/2sBXqGq1wC)
 
 ---
 
