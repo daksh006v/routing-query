@@ -44,7 +44,20 @@ exports.createBulkNotes = async (req, res, next) => {
     next(error);
   }
 };
-exports.getAllNotes = async (req, res, next) => { res.status(501).send(); };
+exports.getAllNotes = async (req, res, next) => {
+  try {
+    const notes = await Note.find();
+    
+    res.status(200).json({
+      success: true,
+      message: "Notes fetched successfully",
+      count: notes.length,
+      data: notes
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 exports.getNoteById = async (req, res, next) => { res.status(501).send(); };
 exports.replaceNote = async (req, res, next) => { res.status(501).send(); };
 exports.updateNote = async (req, res, next) => { res.status(501).send(); };
