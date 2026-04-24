@@ -371,7 +371,37 @@ exports.filterByCategory = async (req, res, next) => {
     next(error);
   }
 };
-exports.filterByDateRange = async (req, res, next) => { res.status(501).send(); };
+exports.filterByDateRange = async (req, res, next) => {
+  try {
+    const { from, to } = req.query;
+
+    if (!from || !to) {
+      return res.status(400).json({
+        success: false,
+        message: "Both 'from' and 'to' query params are required",
+        data: null
+      });
+    }
+
+    const filter = {
+      createdAt: {
+        $gte: new Date(from),
+        $lte: new Date(to)
+      }
+    };
+
+    const notes = await Note.find(filter);
+
+    res.status(200).json({
+      success: true,
+      message: `Notes fetched between ${from} and ${to}`,
+      count: notes.length,
+      data: notes
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 exports.paginateNotes = async (req, res, next) => { res.status(501).send(); };
 exports.paginateByCategory = async (req, res, next) => { res.status(501).send(); };
 exports.sortNotes = async (req, res, next) => { res.status(501).send(); };
