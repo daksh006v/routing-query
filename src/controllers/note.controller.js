@@ -312,7 +312,24 @@ exports.getNoteSummary = async (req, res, next) => {
     next(error);
   }
 };
-exports.filterNotes = async (req, res, next) => { res.status(501).send(); };
+exports.filterNotes = async (req, res, next) => {
+  try {
+    const filter = {};
+    if (req.query.category) filter.category = req.query.category;
+    if (req.query.isPinned !== undefined) filter.isPinned = req.query.isPinned === "true";
+
+    const notes = await Note.find(filter);
+
+    res.status(200).json({
+      success: true,
+      message: "Notes fetched successfully",
+      count: notes.length,
+      data: notes
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 exports.getPinnedNotes = async (req, res, next) => { res.status(501).send(); };
 exports.filterByCategory = async (req, res, next) => { res.status(501).send(); };
 exports.filterByDateRange = async (req, res, next) => { res.status(501).send(); };
