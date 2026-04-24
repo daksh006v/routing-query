@@ -330,7 +330,23 @@ exports.filterNotes = async (req, res, next) => {
     next(error);
   }
 };
-exports.getPinnedNotes = async (req, res, next) => { res.status(501).send(); };
+exports.getPinnedNotes = async (req, res, next) => {
+  try {
+    const filter = { isPinned: true };
+    if (req.query.category) filter.category = req.query.category;
+
+    const notes = await Note.find(filter);
+
+    res.status(200).json({
+      success: true,
+      message: "Pinned notes fetched successfully",
+      count: notes.length,
+      data: notes
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 exports.filterByCategory = async (req, res, next) => { res.status(501).send(); };
 exports.filterByDateRange = async (req, res, next) => { res.status(501).send(); };
 exports.paginateNotes = async (req, res, next) => { res.status(501).send(); };
