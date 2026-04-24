@@ -256,7 +256,31 @@ exports.getNotesByCategory = async (req, res, next) => {
     next(error);
   }
 };
-exports.getNotesByStatus = async (req, res, next) => { res.status(501).send(); };
+exports.getNotesByStatus = async (req, res, next) => {
+  try {
+    const { isPinned } = req.params;
+    
+    if (isPinned !== "true" && isPinned !== "false") {
+      return res.status(400).json({
+        success: false,
+        message: "isPinned must be true or false",
+        data: null
+      });
+    }
+
+    const pinned = isPinned === "true";
+    const notes = await Note.find({ isPinned: pinned });
+
+    res.status(200).json({
+      success: true,
+      message: pinned ? "Fetched all pinned notes" : "Fetched all unpinned notes",
+      count: notes.length,
+      data: notes
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 exports.getNoteSummary = async (req, res, next) => { res.status(501).send(); };
 exports.filterNotes = async (req, res, next) => { res.status(501).send(); };
 exports.getPinnedNotes = async (req, res, next) => { res.status(501).send(); };
