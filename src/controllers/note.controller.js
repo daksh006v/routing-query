@@ -22,7 +22,28 @@ exports.createNote = async (req, res, next) => {
     next(error);
   }
 };
-exports.createBulkNotes = async (req, res, next) => { res.status(501).send(); };
+exports.createBulkNotes = async (req, res, next) => {
+  try {
+    const { notes } = req.body;
+    if (!notes || !Array.isArray(notes) || notes.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "notes array is required and cannot be empty",
+        data: null
+      });
+    }
+
+    await Note.insertMany(notes);
+
+    res.status(201).json({
+      success: true,
+      message: `${notes.length} notes created successfully`,
+      data: []
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 exports.getAllNotes = async (req, res, next) => { res.status(501).send(); };
 exports.getNoteById = async (req, res, next) => { res.status(501).send(); };
 exports.replaceNote = async (req, res, next) => { res.status(501).send(); };
