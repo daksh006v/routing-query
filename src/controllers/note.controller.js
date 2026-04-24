@@ -347,7 +347,30 @@ exports.getPinnedNotes = async (req, res, next) => {
     next(error);
   }
 };
-exports.filterByCategory = async (req, res, next) => { res.status(501).send(); };
+exports.filterByCategory = async (req, res, next) => {
+  try {
+    const { name } = req.query;
+
+    if (!name) {
+      return res.status(400).json({
+        success: false,
+        message: "Query param 'name' is required",
+        data: null
+      });
+    }
+
+    const notes = await Note.find({ category: name });
+
+    res.status(200).json({
+      success: true,
+      message: `Notes filtered by category: ${name}`,
+      count: notes.length,
+      data: notes
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 exports.filterByDateRange = async (req, res, next) => { res.status(501).send(); };
 exports.paginateNotes = async (req, res, next) => { res.status(501).send(); };
 exports.paginateByCategory = async (req, res, next) => { res.status(501).send(); };
